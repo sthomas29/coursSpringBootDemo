@@ -1,3 +1,5 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
 <head>
     <meta charset="UTF-8">
     <title>Demo Spring Web</title>
@@ -9,15 +11,15 @@
     <ul class="flex-outer">
         <li>
             <label for="inputPrenom">Prénom : </label>
-            <input type="text" name="prenom" id="inputPrenom" required />
+            <input type="text" name="prenom" id="inputPrenom" required data-th-value="${formateur.prenom}"/>
         </li>
         <li>
             <label for="inputNom">Nom : </label>
-            <input type="text" name="nom" id="inputNom" required />
+            <input type="text" name="nom" id="inputNom" required data-th-value="${formateur.nom}"/>
         </li>
         <li>
             <label for="inputEmail">Email : </label>
-            <input type="text" name="email" id="inputEmail" required />
+            <input type="text" name="email" id="inputEmail" required data-th-value="${formateur.email}"/>
         </li>
         <li>
             <button type="submit">Enregistrer</button>
