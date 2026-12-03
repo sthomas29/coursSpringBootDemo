@@ -15,9 +15,9 @@ public class FormateurController {
 
     /* Méthode pour la route par défaut */
     @GetMapping
-    public String afficheFormateurs(){
-
-        return "formateurs";
+    public String afficherFormateurs(){
+        System.out.println("Nous chargerons la liste des formateurs dans une autre démonstration");
+        return "view-formateurs";
     }
 
 
