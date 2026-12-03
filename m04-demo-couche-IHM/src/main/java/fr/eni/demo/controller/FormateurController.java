@@ -23,7 +23,7 @@ public class FormateurController {
 
     @GetMapping("/detail")
     public String detailFormateurParParametre(
-            @RequestParam(name = "email", required = false) //, defaultValue = "coach@campus-eni.fr")
+            @RequestParam(name = "email", required = false, defaultValue = "coach@campus-eni.fr")
             String emailFormateur) {
         System.out.println("Le paramètre - " + emailFormateur);
         return "view-formateur-detail";
