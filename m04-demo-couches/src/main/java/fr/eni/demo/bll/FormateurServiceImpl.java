@@ -15,11 +15,11 @@ public class FormateurServiceImpl implements FormateurService {
 		this.formateurDAO = formateurDAO;
 	}
 	
-	@Override
+/*	@Override
 	public void add(String nom, String prenom, String email) {
 		Formateur formateur = new Formateur(nom, prenom, email);
 		formateurDAO.create(formateur);
-	}
+	}*/
 
 	@Override
 	public List<Formateur> getFormateurs() {

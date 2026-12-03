@@ -1,14 +1,18 @@
 package fr.eni.demo.controller;
 
+import fr.eni.demo.bll.FormateurService;
+import fr.eni.demo.bo.Formateur;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping("/formateurs")
 public class FormateurController {
-
+    private FormateurService formateurService;
     /* Ajout constructeur par défaut pour distrinction de l'instanciation */
-    public FormateurController() {
+    public FormateurController(FormateurService  formateurService) {
+        this.formateurService = formateurService;
         System.out.println("Constructor");
     }
 
@@ -22,8 +26,9 @@ public class FormateurController {
     @GetMapping("/detail")
     public String detailFormateurParParametre(
             @RequestParam(name = "email", required = false, defaultValue = "coach@campus-eni.fr")
-            String emailFormateur) {
-        System.out.println("Le paramètre - " + emailFormateur);
+            String emailFormateur, Model model) {
+        Formateur formateur = formateurService.findByEmail(emailFormateur);
+        model.addAttribute("formateur", formateur);
         return "view-formateur-detail";
     }
 
