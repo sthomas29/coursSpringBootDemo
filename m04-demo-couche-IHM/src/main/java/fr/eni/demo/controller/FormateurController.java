@@ -39,7 +39,7 @@ public class FormateurController {
     //Il faut mettre les 2 url supportées
     @GetMapping({"/detail/variable/", "/detail/variable/{email}"})
     public String detailFormateurParVariable(
-            @PathVariable(name = "email", required = false) String emailFormateur) {
+            @PathVariable(name = "email" /*, required = false */) String emailFormateur) {
         //Il n'est pas possible de passer une valeur par défaut si la variable n'existe pas dans URL
         //Il est possible de le faire par codage en testant null
         if(emailFormateur == null) {
