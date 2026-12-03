@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
-@RequestMapping("/formateur")
+@RequestMapping("/formateurs")
 public class FormateurController {
 
     /* Ajout constructeur par défaut pour distrinction de l'instanciation */
