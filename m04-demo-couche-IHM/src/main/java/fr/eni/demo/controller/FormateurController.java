@@ -2,6 +2,7 @@ package fr.eni.demo.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -27,6 +28,14 @@ public class FormateurController {
             String emailFormateur) {
         System.out.println("Le paramètre - " + emailFormateur);
         return "view-formateur-detail";
+    }
+
+    @PostMapping("/detail")
+    public String mettreAJourFormateur(@RequestParam(required = true) String email,
+                                       @RequestParam(required = true) String nom,
+                                       @RequestParam(required = true) String prenom) {
+        System.out.println("Les paramètres : " + email + " " + nom + " " + prenom);
+        return "view-formateurs";
     }
 
 }
